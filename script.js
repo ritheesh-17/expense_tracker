@@ -201,7 +201,4 @@ class ExpenseTracker {
 
 const tracker = new ExpenseTracker();
 
-// Sample data
-tracker.incomes = [{id:1, name:'Salary', amount:50000, date:'2024-01-15'}];
-tracker.saveData();
-tracker.render();
+
