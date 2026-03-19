@@ -32,7 +32,8 @@ class ExpenseTracker {
         this.expenses.push({
             id: Date.now(),
             name, amount, category,
-            date: new Date().toLocaleDateString()
+            date: new Date().toLocaleDateString(),
+            time: new Date().toLocaleTimeString()
         });
 
         this.saveData();
@@ -54,7 +55,8 @@ class ExpenseTracker {
         this.incomes.push({
             id: Date.now(),
             name, amount,
-            date: new Date().toLocaleDateString()
+            date: new Date().toLocaleDateString(),
+            time: new Date().toLocaleTimeString()
         });
 
         this.saveData();
@@ -123,7 +125,7 @@ class ExpenseTracker {
                     <div class="expense-info">
                         <div class="expense-name">${e.name}</div>
                         <div class="expense-category">
-                            <i class="fas fa-tag"></i> ${e.category} • ${e.date}
+                            <i class="fas fa-tag"></i> ${e.category} • ${e.date} ${e.time ? `• ${e.time}` : ''}
                         </div>
                     </div>
                     <div>
@@ -146,7 +148,7 @@ class ExpenseTracker {
                     <div class="expense-info">
                         <div class="expense-name">${i.name}</div>
                         <div class="expense-category">
-                            <i class="fas fa-calendar"></i> ${i.date}
+                            <i class="fas fa-calendar"></i> ${i.date} ${i.time ? `• ${i.time}` : ''}
                         </div>
                     </div>
                     <div>
@@ -163,12 +165,16 @@ class ExpenseTracker {
         const ctx = document.getElementById('expenseChart')?.getContext('2d');
         if (!ctx) return;
 
+        if (this.chartInstance) {
+            this.chartInstance.destroy();
+        }
+
         const categoryTotals = {};
         this.expenses.forEach(exp => {
             categoryTotals[exp.category] = (categoryTotals[exp.category] || 0) + exp.amount;
         });
 
-        new Chart(ctx, {
+        this.chartInstance = new Chart(ctx, {
             type: 'doughnut',
             data: {
                 labels: Object.keys(categoryTotals),
